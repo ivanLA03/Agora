@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "axios": "^1.20.0",
     "expo": "~57.0.27",
+    "expo-camera": "~57.0.6",
+    "expo-sensors": "~57.0.3",
+    "expo-speech": "~57.0.3",
     "expo-status-bar": "~57.0.1",
     "react": "19.2.3",
     "react-native": "0.86.3"
