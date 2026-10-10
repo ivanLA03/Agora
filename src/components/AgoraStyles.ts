@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   fullScreenOverlay: {
-    ...StyleSheet.absoluteFill,
+    ...StyleSheet.absoluteFillObject,
   },
   cameraOverlay: {
     flex: 1,
