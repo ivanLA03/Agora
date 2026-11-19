@@ -91,7 +91,7 @@ export default function Agora() {
         return;
       }
       speakText(GUIDANCE_STEPS[stepIndex].message, {
-        rate: 0.95,
+        rate: 1.1,
         onDone: () => {
           stepIndex++;
           setTimeout(runStep, 400);
@@ -179,7 +179,7 @@ export default function Agora() {
     if (!text) return;
     setIsPlaying(true);
     speakText(text, {
-      rate: 0.85,
+      rate: 1.1,
       onDone: () => {
         setIsPlaying(false);
         speakText('Lectura finalizada. Toca dos veces para tomar otra foto');
