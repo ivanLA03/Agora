@@ -29,7 +29,7 @@ export async function uploadImageForOCR(imageUri: string): Promise<string> {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
-      timeout: 30000, // 30 segundos por si el servidor está despierto pero lento
+      timeout: 40000, // 40 segundos por si el servidor está despierto pero lento
     });
 
     const text = response.data?.text || '';
