@@ -2,7 +2,7 @@
   "expo": {
     "name": "Agora",
     "slug": "agora",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -11,6 +11,12 @@
         "expo-camera",
         {
           "cameraPermission": "La aplicación necesita acceso a la cámara para fotografiar el texto a leer."
+        }
+      ],
+      [
+        "react-native-document-scanner-plugin",
+        {
+          "cameraPermission": "Necesitamos la cámara para escanear documentos"
         }
       ]
     ],
@@ -28,6 +34,8 @@
       "package": "com.agora.app",
       "permissions": [
         "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO"
       ]
     },
@@ -36,8 +44,15 @@
     },
     "extra": {
       "eas": {
-        "projectId": "b08d34e1-a32b-46de-9353-6a0c18c046e4"
+        "projectId": "80eae1fb-02a9-4d54-a975-5d3d6aeb98b9"
       }
+    },
+    "owner": "emicz",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/80eae1fb-02a9-4d54-a975-5d3d6aeb98b9"
     }
   }
 }

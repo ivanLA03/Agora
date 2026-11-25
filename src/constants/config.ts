@@ -7,3 +7,5 @@ export const GUIDANCE_STEPS = [
   { message: 'Detectando iluminación' },
   { message: 'Todo listo. Toca la pantalla dos veces para capturar la foto' },
 ];
+
+export const CAPTURE_MODE: 'camara' | 'escaner' | 'deteccion' = 'deteccion';

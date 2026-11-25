@@ -10,12 +10,12 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { GUIDANCE_STEPS } from '../constants/config';
+import { CAPTURE_MODE, GUIDANCE_STEPS } from '../constants/config';
 import { pingBackend, uploadImageForOCR } from '../services/ocrService';
 import { speakText, stopSpeech, vibratePulse } from '../services/ttsService';
 import styles from './AgoraStyles';
 
-type Screen = 'initial' | 'camera' | 'processing' | 'audio';
+type Screen = 'initial' | 'camera' | 'processing' | 'audio' | 'deteccion';
 
 export default function Agora() {
   const [permission, requestPermission] = useCameraPermissions();
@@ -154,25 +154,67 @@ export default function Agora() {
     }
   };
 
-  const takePicture = async () => {
-    if (!cameraRef.current) return;
-    try {
-      const picture = await cameraRef.current.takePictureAsync({ quality: 0.6, base64: false });
-      setPhoto(picture.uri);
-      setCurrentScreen('processing');
-      stopSpeech();
+  const processPhoto = async (uri: string) => {
+  try {
+    setPhoto(uri);
+    setCurrentScreen('processing');
+    stopSpeech();
 
-      const text = await uploadImageForOCR(picture.uri);
-      setExtractedText(text);
-      setCurrentScreen('audio');
-      speakText('Texto detectado. Reproduciendo');
-      setTimeout(() => playAudio(text), 1000);
-    } catch (err: any) {
-      speakText(err.message || 'Error al procesar la imagen');
-      vibratePulse([0, 300, 200, 300]);
-      setTimeout(() => setCurrentScreen('initial'), 3000);
+    const text = await uploadImageForOCR(uri);
+    setExtractedText(text);
+    setCurrentScreen('audio');
+
+    setTimeout(() => {
+      playAudio(text);
+    }, 500);
+
+  } catch (error) {
+    speakText('No se pudo procesar la imagen. Intenta nuevamente.');
+    vibratePulse(300);
+
+    setTimeout(() => {
+      resetToInitial();
+    }, 3000);
+  }
+};
+
+const takePicture = async () => {
+  if (!cameraRef.current) return;
+
+  try {
+    const picture = await cameraRef.current.takePictureAsync({
+      quality: 0.6,
+      base64: false,
+    });
+
+    if (picture) {
+      await processPhoto(picture.uri);
     }
-  };
+  } catch (error) {
+    speakText('No se pudo tomar la foto. Intenta nuevamente.');
+    vibratePulse(300);
+  }
+};
+
+const scanWithScanner = async () => {
+  try {
+    speakText('Apuntá la cámara a la hoja. La foto se saca sola.');
+    // require dentro de la función: así Jest no carga el módulo nativo
+    const DocumentScanner = require('react-native-document-scanner-plugin').default;
+    const { scannedImages } = await DocumentScanner.scanDocument({
+      maxNumDocuments: 1,
+      letUserAdjustCrop: false,
+      croppedImageQuality: 80,
+    });
+    if (scannedImages && scannedImages.length > 0) {
+      await processPhoto(scannedImages[0]);
+    } else {
+      speakText('No se escaneó ninguna hoja. Tocá la pantalla para intentar de nuevo.');
+    }
+  } catch {
+    speakText('No se pudo abrir el escáner.');
+  }
+};
 
   const playAudio = (textToSpeak?: string) => {
     const text = textToSpeak || extractedText;
@@ -218,9 +260,11 @@ export default function Agora() {
       <TouchableOpacity
         style={styles.fullScreenOverlay}
         onPress={() => {
-          setCurrentScreen('camera');
-          vibratePulse(100);
-        }}
+        vibratePulse(100);
+        if (CAPTURE_MODE === 'escaner') scanWithScanner();
+        else if (CAPTURE_MODE === 'deteccion') setCurrentScreen('deteccion');
+        else setCurrentScreen('camera');
+  }}
         activeOpacity={0.9}
         accessible={true}
         accessibilityLabel="Toca cualquier parte de la pantalla para abrir la cámara"
@@ -305,6 +349,12 @@ export default function Agora() {
         </View>
       </TouchableOpacity>
     );
+  }
+
+  if (currentScreen === 'deteccion') {
+    // require acá adentro: así Jest no carga los módulos nativos
+    const DeteccionPrueba = require('./DeteccionPrueba').default;
+    return <DeteccionPrueba />;
   }
 
   return null;
