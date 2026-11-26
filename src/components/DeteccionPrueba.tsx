@@ -10,8 +10,9 @@ import { SkiaCamera } from 'react-native-vision-camera-skia';
 import { useResizer, type GPUFrame } from 'react-native-vision-camera-resizer';
 
 const paint = Skia.Paint();
-paint.setStyle(PaintStyle.Fill);
+paint.setStyle(PaintStyle.Stroke);
 paint.setColor(Skia.Color('red'));
+paint.setStrokeWidth(6);
 
 const RESIZER_WIDTH = 320;
 const RESIZER_HEIGHT = 180;
@@ -50,8 +51,8 @@ export default function DeteccionPrueba() {
         const src = Mat.createFromBuffer('uint8', RESIZER_HEIGHT, RESIZER_WIDTH, 3, pixels);
         const dst = Mat.create(0, 0, DataTypes.CV_8U);
 
-        const lowerBound = Scalar.create(30, 60, 60);
-        const upperBound = Scalar.create(50, 255, 255);
+        const lowerBound = Scalar.create(40, 50, 50);
+        const upperBound = Scalar.create(85, 255, 255);
         OpenCV.cvtColor(src, dst, ColorConversionCodes.COLOR_BGR2HSV);
         OpenCV.inRange(dst, lowerBound, upperBound, dst);
 
@@ -66,23 +67,28 @@ export default function DeteccionPrueba() {
         for (let i = 0; i < contours.length; i++) {
           const contour = contours.get(i);
           const { value: area } = OpenCV.contourArea(contour, false);
-          if (area > 3000) rectangles.push(OpenCV.boundingRect(contour));
+          if (area > 500) rectangles.push(OpenCV.boundingRect(contour));
         }
 
         render(({ canvas, frameTexture }) => {
-          canvas.drawImage(frameTexture, 0, 0);
-          for (const rect of rectangles) {
-            canvas.drawRect(
-              {
-                x: (RESIZER_HEIGHT - rect.y - rect.height) * scaleToCanvasX,
-                y: rect.x * scaleToCanvasY,
-                width: rect.height * scaleToCanvasX,
-                height: rect.width * scaleToCanvasY,
-              },
-              paint
-            );
-          }
-        });
+        canvas.drawImage(frameTexture, 0, 0);
+        const cw = frameTexture.width();
+        const ch = frameTexture.height();
+        console.log('frame', frame.width, frame.height, 'canvas', cw, ch);
+        const sx = cw / RESIZER_HEIGHT;
+        const sy = ch / RESIZER_WIDTH;
+        for (const rect of rectangles) {
+          canvas.drawRect(
+            {
+              x: (RESIZER_HEIGHT - rect.y - rect.height) * sx,
+              y: rect.x * sy,
+              width: rect.height * sx,
+              height: rect.width * sy,
+            },
+            paint
+          );
+        }
+      });
 
         resized.dispose();
         frame.dispose();
