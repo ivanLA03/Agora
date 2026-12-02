@@ -21,7 +21,7 @@ const W = 240;
 const H = 320;
 
 // true = muestra un cartel verde con datos de diagnóstico sobre la cámara.
-const DEBUG_VISUAL = true;
+const DEBUG_VISUAL = false;
 const MIN_AREA = 0.2 * W * H;    // hoja lista: ocupa al menos el 20% del cuadro
 const MIN_LEJOS = 0.05 * W * H;  // hoja pequeña pero reconocible: indicar acercar
 const MAX_AREA = 0.92 * W * H;  // descarta contornos que prácticamente cubren todo el cuadro
