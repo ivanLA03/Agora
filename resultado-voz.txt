@@ -1,0 +1,12 @@
+﻿PASS src/services/__test__/ttsService.test.ts
+  ÔêÜ UNI-VOZ-01 habla en espa├▒ol y a velocidad normal si no se indica otra cosa (4 ms)
+  ÔêÜ UNI-VOZ-02 respeta la velocidad que se le pide (1 ms)
+  ÔêÜ UNI-VOZ-03 pasa el aviso de "Audio Finalizado" y lo ejecuta cuando la voz termina (1 ms)
+  ÔêÜ UNI-VOZ-04 stopSpeech corta la voz
+  ÔêÜ UNI-VOZ-05 la vibraci├│n dura 100 ms por defecto y respeta el patr├│n que se le pasa (1 ms)
+System.Management.Automation.RemoteException
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        5.569 s
+Ran all test suites matching /src\\services\\__test__\\ttsService.test.ts/i.

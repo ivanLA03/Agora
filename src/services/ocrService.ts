@@ -11,6 +11,27 @@ export async function pingBackend(): Promise<void> {
   }
 }
 
+// Tipo de falla, para que la app le diga a la usuaria qué pasó y qué hacer.
+export type CodigoErrorOCR =
+  | 'sin-texto'      // la foto llegó, pero no tenía texto legible
+  | 'servidor'       // el servidor respondió con un error
+  | 'sin-respuesta'  // el servidor no contestó a tiempo (puede estar despertando)
+  | 'sin-conexion'   // el celular no tiene internet
+  | 'otro';
+
+export class ErrorOCR extends Error {
+  codigo: CodigoErrorOCR;
+  /** true si el mensaje viene del servidor y se puede leer tal cual. */
+  mensajeDelServidor: boolean;
+
+  constructor(message: string, codigo: CodigoErrorOCR, mensajeDelServidor = false) {
+    super(message);
+    this.name = 'ErrorOCR';
+    this.codigo = codigo;
+    this.mensajeDelServidor = mensajeDelServidor;
+  }
+}
+
 export async function uploadImageForOCR(imageUri: string): Promise<string> {
   const formData = new FormData();
   const filename = imageUri.split('/').pop() || 'photo.jpg';
@@ -29,26 +50,38 @@ export async function uploadImageForOCR(imageUri: string): Promise<string> {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
-      timeout: 40000, // 40 segundos por si el servidor está despierto pero lento
+      timeout: 35000, // 35 segundos por si el servidor está despierto pero lento
     });
 
     const text = response.data?.text || '';
 
     if (!text.trim()) {
-      throw new Error('No se detectó texto en la imagen.');
+      throw new ErrorOCR('No se detectó texto en la imagen.', 'sin-texto');
     }
 
     return text;
   } catch (err: any) {
+    if (err instanceof ErrorOCR) throw err;
+
     if (err.response) {
-      // El servidor respondió con un error (ej. 400, 500)
-      const serverError = err.response.data?.error || 'Error en el servidor al procesar la imagen';
-      throw new Error(serverError);
+      // El servidor respondió con un error (ej. 400, 500). Si es un servidor
+      // dormido o caído puede contestar con una página HTML en vez de un JSON.
+      const data = err.response.data;
+      const serverError = typeof data?.error === 'string' ? data.error : '';
+      const sugerencia = typeof data?.suggestion === 'string' ? data.suggestion : '';
+      if (serverError) {
+        const mensaje = sugerencia ? `${serverError}. ${sugerencia}` : serverError;
+        throw new ErrorOCR(mensaje, 'servidor', true);
+      }
+      throw new ErrorOCR('Error en el servidor al procesar la imagen', 'servidor');
     } else if (err.request) {
-      // El servidor no respondió (timeout o caído)
-      throw new Error('El servidor no responde. Reintenta en unos segundos.');
+      // Sin respuesta: sin internet, o el servidor no contestó a tiempo.
+      if (err.code === 'ERR_NETWORK') {
+        throw new ErrorOCR('No hay conexión a internet.', 'sin-conexion');
+      }
+      throw new ErrorOCR('El servidor no responde. Reintentá en unos segundos.', 'sin-respuesta');
     } else {
-      throw new Error(err.message || 'Error al enviar la imagen');
+      throw new ErrorOCR(err.message || 'Error al enviar la imagen', 'otro');
     }
   }
 }
