@@ -38,14 +38,14 @@ test('UNI-ENVIO-01 pingBackend no falla si el servidor no responde', async () =>
   await expect(pingBackend()).resolves.toBeUndefined();
 });
 
-test('UNI-ENVIO-02 manda la foto por POST a /ocr-upload con 30 segundos de espera', async () => {
+test('UNI-ENVIO-02 manda la foto por POST a /ocr-upload con 35 segundos de espera', async () => {
   post.mockResolvedValue({ data: { text: 'Texto de prueba' } });
   await uploadImageForOCR(FOTO);
 
   expect(post).toHaveBeenCalledTimes(1);
   const [url, , config] = post.mock.calls[0];
   expect(url).toBe(`${BACKEND_URL}/ocr-upload`);
-  expect(config).toEqual({ headers: { 'Content-Type': 'multipart/form-data' }, timeout: 30000 });
+  expect(config).toEqual({ headers: { 'Content-Type': 'multipart/form-data' }, timeout: 35000 });
 });
 
 test('UNI-ENVIO-03 arma el archivo con la ruta y el nombre de la foto', async () => {

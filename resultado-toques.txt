@@ -1,18 +1,18 @@
-﻿PASS src/components/__test__/Agora.toques.test.tsx
-  ÔêÜ UNI-TOQUES-01 la gu├¡a de voz lee los 5 pasos en orden y vibra al terminar (453 ms)
-  ÔêÜ UNI-TOQUES-02 la segunda vez que se abre la c├ímara no repite la gu├¡a larga (6 ms)
-  ÔêÜ UNI-TOQUES-03 un solo toque pide el segundo y, si no llega en 2 segundos, cancela la captura (7 ms)
-  ÔêÜ UNI-TOQUES-04 dos toques seguidos sacan la foto y no queda la cancelaci├│n pendiente (7 ms)
-  ÔêÜ UNI-TOQUES-05 despu├®s de sacar la foto la env├¡a al servidor y lee el texto que vuelve (88 ms)
-  ÔêÜ UNI-TOQUES-06 si el servidor da error, lo dice en voz alta y a los 3 segundos vuelve al inicio (6 ms)
-  ÔêÜ UNI-TOQUES-07 en la pantalla de audio, un toque pausa la lectura (8 ms)
-  ÔêÜ UNI-TOQUES-08 en la pantalla de audio, dos toques vuelven a la c├ímara sin pausar (7 ms)
-  ÔêÜ UNI-TOQUES-09 con poca luz prende el flash y avisa (4 ms)
-  ÔêÜ UNI-TOQUES-10 con luz intermedia no cambia el flash, y con buena luz lo apaga y avisa (4 ms)
-  ÔêÜ UNI-TOQUES-11 el bot├│n volver desde la c├ímara vuelve al inicio sin cerrar la app (4 ms)
-System.Management.Automation.RemoteException
+PASS src/components/__test__/Agora.toques.test.tsx
+  √ UNI-TOQUES-01 al abrir la app dice cómo empezar, y un toque abre la detección automática (317 ms)
+  √ UNI-TOQUES-02 en modo cámara avisa que está lista, también la segunda vez que se abre (7 ms)
+  √ UNI-TOQUES-03 un solo toque pide el segundo y, si no llega en 2 segundos, cancela la captura (7 ms)
+  √ UNI-TOQUES-04 dos toques seguidos sacan la foto y no queda la cancelación pendiente (7 ms)
+  √ UNI-TOQUES-05 cuando se detecta la hoja envía la foto al servidor y lee el texto que vuelve (64 ms)
+  √ UNI-TOQUES-06 si el servidor no responde, lo dice en voz alta y vuelve a la detección (3 ms)
+  √ UNI-TOQUES-07 en la pantalla de audio, un toque pausa la lectura (6 ms)
+  √ UNI-TOQUES-08 en la pantalla de audio, dos toques vuelven a la detección sin pausar (5 ms)
+  √ UNI-TOQUES-09 con poca luz prende el flash y avisa (4 ms)
+  √ UNI-TOQUES-10 con luz intermedia no cambia el flash, y con buena luz lo apaga y avisa (5 ms)
+  √ UNI-TOQUES-11 el botón volver desde la detección vuelve al inicio sin cerrar la app (3 ms)
+
 Test Suites: 1 passed, 1 total
 Tests:       11 passed, 11 total
 Snapshots:   0 total
-Time:        3.381 s
+Time:        1.694 s, estimated 3 s
 Ran all test suites matching /Agora.toques/i.

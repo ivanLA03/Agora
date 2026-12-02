@@ -17,10 +17,10 @@ beforeEach(() => {
   jest.clearAllMocks();
 });
 
-test('UNI-VOZ-01 habla en español y a velocidad normal si no se indica otra cosa', () => {
+test('UNI-VOZ-01 habla en español y a velocidad 1.5 si no se indica otra cosa', () => {
   speakText('Bienvenido a Agora');
   expect(speak).toHaveBeenCalledTimes(1);
-  expect(speak).toHaveBeenCalledWith('Bienvenido a Agora', expect.objectContaining({ language: 'es-ES', rate: 1.0 }));
+  expect(speak).toHaveBeenCalledWith('Bienvenido a Agora', expect.objectContaining({ language: 'es-ES', rate: 1.5 }));
 });
 
 test('UNI-VOZ-02 respeta la velocidad que se le pide', () => {
