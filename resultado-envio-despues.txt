@@ -1,0 +1,17 @@
+﻿PASS src/services/__test__/ocrService.envio.test.ts
+  √ UNI-ENVIO-01 pingBackend no falla si el servidor no responde (16 ms)
+  √ UNI-ENVIO-02 manda la foto por POST a /ocr-upload con 30 segundos de espera (2 ms)
+  √ UNI-ENVIO-03 arma el archivo con la ruta y el nombre de la foto
+  √ UNI-ENVIO-04 devuelve el texto que manda el servidor
+  √ UNI-ENVIO-05 si el servidor rechaza la foto, muestra el mensaje del servidor
+  √ UNI-ENVIO-06 si el servidor contesta con una página HTML, usa un mensaje general (5 ms)
+  √ UNI-ENVIO-07 si el servidor no responde, avisa que reintente
+  √ UNI-ENVIO-08 si el servidor contesta sin texto, avisa que no se detectó texto
+  √ UNI-ENVIO-09 si falla algo antes de enviar, muestra el mensaje de ese error (1 ms)
+  √ UNI-ENVIO-10 si el servidor da una sugerencia, también le llega a la usuaria
+System.Management.Automation.RemoteException
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        3.461 s
+Ran all test suites matching /src\\services\\__test__\\ocrService.envio.test.ts/i.

@@ -20,22 +20,32 @@ jest.mock('expo-sensors', () => ({
   },
 }));
 
+// El detector usa módulos nativos que no existen en Jest: se reemplaza por un cartel.
+jest.mock('../DeteccionPrueba', () => {
+  const React = require('react');
+  const { Text } = require('react-native');
+  return {
+    __esModule: true,
+    default: () => React.createElement(Text, null, 'DETECTOR'),
+  };
+});
+
 describe('2. Pruebas de Integración - <Agora />', () => {
   it('debe renderizar la pantalla inicial de accesibilidad', async () => {
     const { getByText } = await render(<Agora />);
     expect(
-      getByText('Toca cualquier parte de la pantalla para abrir la cámara')
+      getByText('Tocá cualquier parte de la pantalla para abrir la cámara')
     ).toBeTruthy();
   });
 
-  it('debe cambiar al visor de la cámara al presionar cualquier parte en el inicio', async () => {
+  it('debe abrir la detección de la hoja al presionar cualquier parte en el inicio', async () => {
     const { getByText } = await render(<Agora />);
     const touchArea = getByText(
-      'Toca cualquier parte de la pantalla para abrir la cámara'
+      'Tocá cualquier parte de la pantalla para abrir la cámara'
     );
 
-    fireEvent.press(touchArea);
+    await fireEvent.press(touchArea);
 
-    expect(getByText('TOCA 2 VECES PARA CAPTURAR')).toBeTruthy();
+    expect(getByText('DETECTOR')).toBeTruthy();
   });
 });
